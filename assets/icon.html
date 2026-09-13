@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>icon</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
+      body {
+        width: 300px;
+        height: 300px;
+        overflow: hidden;
+      }
+      body {
+        position: relative;
+        background: #0d0e12;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .glow {
+        position: absolute;
+        inset: -40%;
+        background: radial-gradient(circle at 50% 45%, #ff5500 0%, transparent 58%);
+        filter: blur(60px);
+        opacity: 0.4;
+      }
+      .row {
+        position: relative;
+        display: flex;
+        align-items: center;
+      }
+      .avatar {
+        position: relative;
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: linear-gradient(145deg, #3a4150, #232731);
+        box-shadow: 0 0 0 7px #0d0e12;
+      }
+      .avatar + .avatar {
+        margin-left: -22px;
+      }
+      .avatar::before,
+      .avatar::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(255, 255, 255, 0.45);
+      }
+      .avatar::before {
+        top: 20px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+      }
+      .avatar::after {
+        top: 62px;
+        width: 70px;
+        height: 60px;
+        border-radius: 50%;
+      }
+      .avatar.accent {
+        z-index: 1;
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(145deg, #ff6a1f, #9a3300);
+      }
+      .avatar.accent::before {
+        top: 24px;
+        width: 46px;
+        height: 46px;
+        background: rgba(255, 255, 255, 0.66);
+      }
+      .avatar.accent::after {
+        top: 78px;
+        width: 88px;
+        height: 76px;
+        background: rgba(255, 255, 255, 0.66);
+      }
+      .avatar.accent + .avatar {
+        margin-left: -22px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow"></div>
+    <div class="row">
+      <span class="avatar"></span>
+      <span class="avatar accent"></span>
+      <span class="avatar"></span>
+    </div>
+  </body>
+</html>
