@@ -9,6 +9,7 @@
     "portable-text",
     "sanity",
     "sanity-plugin",
+    "sanity-studio-plugin",
     "social-media"
   ],
   "homepage": "https://github.com/netz-sg/sanity-plugin-sgntech-people#readme",
@@ -25,6 +26,9 @@
     "dist"
   ],
   "type": "module",
+  "sideEffects": [
+    "./dist/index.js"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
@@ -39,12 +43,8 @@
   },
   "publishConfig": {
     "exports": {
-      ".": {
-        "default": "./dist/index.js"
-      },
-      "./render": {
-        "default": "./dist/render.js"
-      },
+      ".": "./dist/index.js",
+      "./render": "./dist/render.js",
       "./package.json": "./package.json"
     }
   },
@@ -65,28 +65,28 @@
   },
   "devDependencies": {
     "@sanity/browserslist-config": "^1.0.5",
-    "@sanity/pkg-utils": "^11.0.17",
-    "@sanity/plugin-kit": "^10.0.3",
+    "@sanity/pkg-utils": "^14.3.8",
+    "@sanity/plugin-kit": "^12.3.0",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.3",
-    "oxfmt": "^0.61.0",
-    "oxlint": "^1.77.0",
-    "oxlint-tsgolint": "^7.0.2001",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.100.0",
+    "oxlint-tsgolint": "^7.1.2000",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sanity": "^6.20.0",
+    "sanity": "^7.1.0",
     "simple-icons": "16.31.0",
-    "styled-components": "^6.5.0",
+    "styled-components": "^6.7.0",
     "typescript": "^6.0.3",
     "vitest": "^3.2.4"
   },
   "peerDependencies": {
-    "react": "^19.2",
-    "sanity": "^6.9.2"
+    "react": "^19.2.2",
+    "sanity": "^6.27.0 || ^7.0.0"
   },
   "browserslist": "extends @sanity/browserslist-config",
   "engines": {
-    "node": ">=20.19 <22 || >=22.12"
+    "node": ">=22.12"
   },
   "allowScripts": {
     "esbuild@0.28.1": true
